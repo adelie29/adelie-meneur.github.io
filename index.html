@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adélie Méneur – Élève-ingénieure en technologies médicales et de santé</title>
+  <meta name="description" content="Élève-ingénieure ISEN Brest en technologies médicales et de santé, à la recherche d’un stage ingénieur de 4 à 5 mois à l’étranger en recherche clinique." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Palette reprise du CV : turquoise du bandeau, bleu du nom, gris de la colonne */
+    :root {
+      --teal: #4BA39E;
+      --teal-deep: #2E7F7A;
+      --teal-wash: #E3F1F0;
+      --blue: #2B6A8E;
+      --blue-deep: #1D4A63;
+      --blue-wash: #E6EFF4;
+      --grey: #F0EFEC;
+      --grey-line: #DAD8D3;
+      --paper: #FCFCFB;
+      --ink: #1F3340;
+      --muted: #55697A;
+      --shadow: 0 10px 30px -12px rgba(29, 74, 99, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+    a { color: var(--blue); }
+    :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+    button { font: inherit; cursor: pointer; }
+
+    .progress {
+      position: fixed; top: 0; left: 0; height: 4px; width: 0;
+      background: linear-gradient(90deg, var(--teal), var(--blue));
+      z-index: 50;
+    }
+
+    .layout { display: grid; grid-template-columns: 340px 1fr; min-height: 100vh; }
+
+    /* ---------- Colonne latérale ---------- */
+    .side {
+      background: var(--grey);
+      position: sticky; top: 0; height: 100vh;
+      overflow-y: auto;
+      padding: 0 2rem 2rem;
+    }
+    .side::before {
+      content: ""; position: absolute; top: 0; left: 0;
+      width: 100%; height: 150px;
+      background: var(--teal);
+      clip-path: polygon(0 0, 100% 0, 0 100%);
+      pointer-events: none;
+    }
+    .portrait {
+      position: relative; width: 150px; height: 150px;
+      margin: 2.2rem auto 1.2rem;
+      border-radius: 50%;
+      border: 7px solid #7c7c7c;
+      background: var(--teal-wash);
+      display: grid; place-items: center;
+      font-family: 'Playfair Display', serif; font-size: 2.4rem; color: var(--blue);
+      overflow: hidden;
+    }
+    .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .name {
+      font-family: 'Playfair Display', serif; font-weight: 500;
+      font-size: 2rem; line-height: 1.15; color: var(--blue);
+      text-align: center; margin-bottom: 1.4rem;
+    }
+    .side h2 {
+      font-weight: 300; font-size: 1.15rem; color: var(--blue-deep);
+      letter-spacing: 0.02em; padding-bottom: 0.4rem;
+      margin: 1.5rem 0 0.8rem; border-bottom: 2px solid var(--blue);
+    }
+    .side ul { list-style: none; font-size: 0.92rem; }
+    .side li { margin-bottom: 0.5rem; }
+    .side li small { color: var(--muted); font-size: 0.82rem; }
+    .side .bullets { list-style: disc; padding-left: 1.1rem; }
+    .side a { text-decoration: none; }
+    .side a:hover { text-decoration: underline; }
+
+    .copy {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: #fff; border: 1px solid var(--grey-line); border-radius: 6px;
+      padding: 0.3rem 0.65rem; font-size: 0.82rem; color: var(--blue-deep);
+      margin-top: 0.3rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .copy:hover { background: var(--teal-wash); border-color: var(--teal); }
+
+    .menu { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.15rem; }
+    .menu a {
+      color: var(--blue-deep); font-size: 0.93rem; font-weight: 500;
+      padding: 0.4rem 0.7rem; border-left: 3px solid transparent;
+      border-radius: 0 6px 6px 0;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .menu a:hover { background: rgba(75, 163, 158, 0.12); text-decoration: none; }
+    .menu a.active { border-left-color: var(--teal); background: #fff; color: var(--blue); }
+
+    /* ---------- Contenu ---------- */
+    main { padding: 0 4rem 4rem; max-width: 920px; }
+
+    .hero { padding: 4rem 0 2.6rem; position: relative; }
+    .status {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      background: var(--teal-wash); color: var(--teal-deep);
+      font-size: 0.88rem; font-weight: 500;
+      padding: 0.35rem 0.9rem; border-radius: 999px; margin-bottom: 1.3rem;
+    }
+    .status i {
+      width: 9px; height: 9px; border-radius: 50%; background: var(--teal);
+      box-shadow: 0 0 0 0 rgba(75, 163, 158, 0.6);
+      animation: pulse 2.4s ease-out infinite;
+    }
+    @keyframes pulse {
+      70% { box-shadow: 0 0 0 9px rgba(75, 163, 158, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(75, 163, 158, 0); }
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif; font-weight: 500;
+      font-size: clamp(2.1rem, 4.2vw, 3.1rem); line-height: 1.15;
+      color: var(--blue-deep); max-width: 17em; margin-bottom: 1.2rem;
+    }
+    .intro { font-size: 1.08rem; max-width: 60ch; color: var(--ink); margin-bottom: 1.6rem; }
+    .intro strong { color: var(--blue-deep); font-weight: 600; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; }
+    .btn {
+      display: inline-block; padding: 0.7rem 1.35rem; border-radius: 8px;
+      font-size: 0.93rem; font-weight: 500; text-decoration: none;
+      border: 1.5px solid var(--blue);
+      transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .btn-fill { background: var(--blue); color: #fff; }
+    .btn-fill:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
+
+    /* Sélecteur de langue */
+    .lang {
+      display: inline-flex; border: 1.5px solid var(--blue);
+      border-radius: 8px; overflow: hidden; background: #fff;
+    }
+    .lang button {
+      border: 0; background: transparent; color: var(--blue);
+      padding: 0.7rem 0.95rem; font-size: 0.9rem; font-weight: 600;
+      transition: background 0.2s, color 0.2s;
+    }
+    .lang button + button { border-left: 1.5px solid var(--blue); }
+    .lang button:hover { background: var(--teal-wash); }
+    .lang button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+
+    .ecg { display: block; width: 100%; height: 70px; margin-top: 2.2rem; }
+    .ecg path {
+      fill: none; stroke: var(--teal); stroke-width: 2.2;
+      stroke-linecap: round; stroke-linejoin: round;
+      stroke-dasharray: 1; stroke-dashoffset: 1;
+      animation: draw 2.6s 0.3s ease-out forwards;
+    }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+
+    section { margin-bottom: 3.4rem; scroll-margin-top: 1.5rem; }
+    h2.title {
+      display: flex; align-items: center; gap: 0.8rem;
+      font-family: 'Playfair Display', serif; font-weight: 500;
+      font-size: 1.75rem; color: var(--blue);
+      padding-bottom: 0.6rem; border-bottom: 2px solid var(--blue);
+      margin-bottom: 1.6rem;
+    }
+    h2.title svg { width: 28px; height: 28px; stroke: var(--teal-deep); fill: none; stroke-width: 1.6; flex: none; }
+    h2.title .tools { margin-left: auto; }
+    .link-btn {
+      background: none; border: none; color: var(--blue); font-size: 0.85rem; font-weight: 500;
+      text-decoration: underline; text-underline-offset: 3px; font-family: 'Inter', sans-serif;
+    }
+    .link-btn:hover { color: var(--teal-deep); }
+
+    .timeline { list-style: none; position: relative; padding-left: 1.8rem; }
+    .timeline::before {
+      content: ""; position: absolute; left: 5px; top: 0.6rem; bottom: 0.6rem;
+      width: 2px; background: var(--blue);
+    }
+    .timeline > li { position: relative; margin-bottom: 1.5rem; }
+    .timeline > li:last-child { margin-bottom: 0; }
+    .timeline > li::before {
+      content: ""; position: absolute; left: -1.8rem; top: 0.5rem;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--blue); box-shadow: 0 0 0 4px var(--paper);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .timeline > li:hover::before, .timeline > li:has(details[open])::before {
+      background: var(--teal); transform: scale(1.3);
+    }
+    .when { font-size: 0.87rem; font-weight: 600; color: var(--teal-deep); }
+    .timeline h3 { font-size: 1.05rem; font-weight: 600; }
+    .where { font-size: 0.92rem; color: var(--blue); }
+    .timeline p { font-size: 0.95rem; color: var(--muted); max-width: 66ch; margin-top: 0.25rem; }
+
+    details.xp {
+      background: #fff; border: 1px solid var(--grey-line); border-radius: 10px;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    details.xp:hover { border-color: var(--teal); }
+    details.xp[open] { box-shadow: var(--shadow); border-color: var(--teal); }
+    details.xp summary {
+      list-style: none; cursor: pointer; padding: 0.9rem 3rem 0.9rem 1.2rem; position: relative;
+    }
+    details.xp summary::-webkit-details-marker { display: none; }
+    details.xp summary::after {
+      content: ""; position: absolute; right: 1.2rem; top: 1.35rem;
+      width: 9px; height: 9px;
+      border-right: 2px solid var(--blue); border-bottom: 2px solid var(--blue);
+      transform: rotate(45deg); transition: transform 0.25s;
+    }
+    details.xp[open] summary::after { transform: rotate(-135deg); top: 1.6rem; }
+    .xp-body { border-top: 1px dashed var(--grey-line); margin: 0 1.2rem; padding: 0.9rem 0 1.1rem; }
+    .xp-body p:first-child { margin-top: 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.7rem; }
+    .chip {
+      font-size: 0.8rem; padding: 0.15rem 0.6rem; border-radius: 999px;
+      background: var(--blue-wash); color: var(--blue-deep);
+    }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.2rem; }
+    .filter {
+      border: 1.5px solid var(--grey-line); background: #fff; color: var(--ink);
+      padding: 0.35rem 0.95rem; border-radius: 999px; font-size: 0.88rem; font-weight: 500;
+      transition: all 0.2s;
+    }
+    .filter:hover { border-color: var(--teal); }
+    .filter[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+    .projects { display: grid; gap: 1.1rem; }
+    .project {
+      background: var(--grey); border-left: 5px solid var(--teal);
+      border-radius: 0 10px 10px 0; padding: 1.15rem 1.4rem;
+      transition: transform 0.2s, box-shadow 0.2s, opacity 0.25s;
+    }
+    .project:nth-child(2) { border-left-color: var(--blue); }
+    .project:nth-child(3) { border-left-color: var(--teal-deep); }
+    .project:hover { transform: translateX(4px); box-shadow: var(--shadow); }
+    .project[hidden] { display: none; }
+    .project.match { background: var(--teal-wash); box-shadow: var(--shadow); }
+    .project.dim { opacity: 0.4; }
+    .project h3 { font-size: 1.05rem; font-weight: 600; }
+    .project .stack { font-size: 0.86rem; color: var(--blue); margin-bottom: 0.15rem; }
+    .project .ctx { font-size: 0.85rem; color: var(--muted); }
+    .project p { font-size: 0.94rem; color: var(--muted); max-width: 66ch; margin-top: 0.4rem; }
+
+    .hint { font-size: 0.88rem; color: var(--muted); margin: -0.6rem 0 1.2rem; }
+    .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.6rem; }
+    .skills h3 { font-size: 1rem; font-weight: 600; color: var(--blue-deep); margin-bottom: 0.55rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tags span, .tags button {
+      font-size: 0.85rem; padding: 0.25rem 0.65rem;
+      border: 1px solid var(--grey-line); background: #fff; border-radius: 6px;
+      color: var(--ink); font-family: 'Inter', sans-serif;
+    }
+    .tags button { transition: all 0.2s; }
+    .tags button:hover { border-color: var(--teal); background: var(--teal-wash); }
+    .tags button[aria-pressed="true"] { background: var(--teal-deep); border-color: var(--teal-deep); color: #fff; }
+
+    footer {
+      border-top: 2px solid var(--blue); padding-top: 1.2rem;
+      font-size: 0.88rem; color: var(--muted);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem;
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .side { position: relative; height: auto; overflow: visible; }
+      .menu { flex-direction: row; flex-wrap: wrap; gap: 0.3rem; }
+      main { padding: 0 1.4rem 3rem; }
+      .hero { padding-top: 2.4rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { animation: none !important; transition: none !important; }
+      .ecg path { stroke-dashoffset: 0; }
+    }
+  </style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="layout">
+
+  <aside class="side">
+    <div class="portrait">
+      AM
+      <!-- Dépose ta photo à côté de index.html sous le nom photo-adelie.jpg -->
+      <img id="photo" src="photo-adelie.jpg" alt="Portrait d’Adélie Méneur" onerror="this.remove()">
+    </div>
+    <div class="name">Adélie<br>Méneur</div>
+
+    <h2 data-i18n="contact">Contact</h2>
+    <ul>
+      <li>
+        <a href="mailto:meneuradelie@gmail.com">meneuradelie@gmail.com</a><br>
+        <button class="copy" id="copyMail" type="button" data-i18n="copy">Copier l’adresse</button>
+      </li>
+      <li data-i18n="city">Brest, France</li>
+      <li data-i18n="car">Véhiculée, permis B</li>
+      <li><a href="https://www.linkedin.com/in/adélieméneur-52a6a7349" target="_blank" rel="noopener" data-i18n="linkedin">Profil LinkedIn</a></li>
+    </ul>
+
+    <h2 data-i18n="languages">Langues</h2>
+    <ul class="bullets">
+      <li><span data-i18n="l_fr">Français, langue maternelle</span> <small>(Voltaire : 806)</small></li>
+      <li><span data-i18n="l_en">Anglais B2</span> <small>(TOEIC : 895/990)</small></li>
+      <li><span data-i18n="l_es">Espagnol B1</span> <small>(DELE)</small></li>
+    </ul>
+
+    <h2 data-i18n="qualities">Qualités</h2>
+    <ul class="bullets">
+      <li data-i18n="q1">Travail en équipe</li>
+      <li data-i18n="q2">Polyvalence</li>
+      <li data-i18n="q3">Sens de l’organisation</li>
+    </ul>
+
+    <nav class="menu" id="menu" aria-label="Sections">
+      <a href="#accueil" data-i18n="m_home">Accueil</a>
+      <a href="#formations" data-i18n="m_edu">Formations</a>
+      <a href="#experiences" data-i18n="m_xp">Expériences</a>
+      <a href="#projets" data-i18n="m_proj">Projets</a>
+      <a href="#competences" data-i18n="m_skills">Compétences</a>
+    </nav>
+  </aside>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="status"><i></i><span data-i18n="status">Disponible à partir du 26 avril 2027</span></div>
+      <h1 data-i18n="h1">Élève-ingénieure en technologies médicales et de santé</h1>
+      <p class="intro" data-i18n="intro">
+        Étudiante en 4<sup>e</sup> année d’ingénierie en technologies médicales et de santé à l’ISEN Brest, je recherche un <strong>stage ingénieur d’application technique de 4 à 5 mois à l’étranger</strong>, en recherche clinique en oncologie, dans la perspective d’un doctorat.
+      </p>
+      <div class="actions">
+        <a class="btn btn-fill" href="mailto:meneuradelie@gmail.com" data-i18n="contact_btn">Me contacter</a>
+        <div class="lang" id="lang" role="group" aria-label="Langue du site">
+          <button type="button" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="true">FR</button>
+          <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+          <button type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button>
+        </div>
+      </div>
+      <svg class="ecg" viewBox="0 0 900 70" preserveAspectRatio="none" aria-hidden="true">
+        <path pathLength="1" d="M0 40 H110 l10 -7 l10 7 H190 l8 8 l12 -44 l12 58 l8 -22 H300 l14 -12 l14 12 H470 l8 8 l12 -44 l12 58 l8 -22 H580 l14 -12 l14 12 H760 l8 8 l12 -44 l12 58 l8 -22 H900"/>
+      </svg>
+    </section>
+
+    <section id="formations">
+      <h2 class="title">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg>
+        <span data-i18n="m_edu">Formations</span>
+      </h2>
+      <ol class="timeline">
+        <li>
+          <div class="when" data-i18n="d_aug26">Août 2026</div>
+          <h3>Global Health Training Centre</h3>
+          <p data-i18n="e_gcp">Formation certifiante aux Bonnes Pratiques Cliniques ICH E6(R3). Score obtenu : 100 %.</p>
+        </li>
+        <li>
+          <div class="when" data-i18n="d_sep25">Septembre 2025 – aujourd’hui</div>
+          <h3>ISEN Yncréa Brest</h3>
+          <p data-i18n="e_eng">Cycle ingénieur, spécialité Technologies médicales et de santé.</p>
+        </li>
+        <li>
+          <div class="when" data-i18n="d_sep23">Septembre 2023 – juin 2025</div>
+          <h3>ISEN Yncréa Brest</h3>
+          <p data-i18n="e_prep">Cycle préparatoire intégré, spécialité Biologie, Santé et Technologies.</p>
+        </li>
+        <li>
+          <div class="when">2023</div>
+          <h3>Lycée Javouhey, Brest Rive Droite</h3>
+          <p data-i18n="e_bac">Baccalauréat spécialités Mathématiques et Physique, mention Bien, section européenne anglais.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="experiences">
+      <h2 class="title">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg>
+        <span data-i18n="m_xp">Expériences</span>
+        <span class="tools"><button class="link-btn" id="toggleAll" type="button">Tout déplier</button></span>
+      </h2>
+      <ol class="timeline">
+        <li>
+          <div class="when" data-i18n="d_aug26">Août 2026</div>
+          <details class="xp">
+            <summary>
+              <h3 data-i18n="x1_t">Stagiaire en service de radiothérapie</h3>
+              <div class="where" data-i18n="x1_w">CHU de Brest</div>
+            </summary>
+            <div class="xp-body">
+              <p data-i18n="x1_p">Conception et réalisation de la base de données du projet We Care, destinée au suivi et à la gestion des données du parcours de prévention.</p>
+              <p data-i18n="x1_s">Encadrement : Dr Vincent Bourbonne.</p>
+              <div class="chips"><span class="chip" data-i18n="c_onco">Oncologie</span><span class="chip" data-i18n="c_radio">Radiothérapie</span><span class="chip" data-i18n="c_db">Bases de données</span></div>
+            </div>
+          </details>
+        </li>
+        <li>
+          <div class="when" data-i18n="d_jul25">Juillet – août 2025</div>
+          <details class="xp">
+            <summary>
+              <h3 data-i18n="x2_t">Stagiaire en recherche clinique</h3>
+              <div class="where" data-i18n="x2_w">GETBO (UMR INSERM U1304), CHU de Brest</div>
+            </summary>
+            <div class="xp-body">
+              <p data-i18n="x2_p">Participation à des études cliniques sur la thrombose veineuse : suivi de cohortes de patients, saisie et gestion de données sous Excel (base RUSE, 150 patients), analyse et synthèse de plus de 150 articles scientifiques pour appuyer les protocoles de recherche.</p>
+              <p data-i18n="x2_s">Encadrement : Pr Francis Couturaud.</p>
+              <div class="chips"><span class="chip" data-i18n="c_thromb">Thrombose veineuse</span><span class="chip" data-i18n="c_cohort">Cohortes</span><span class="chip" data-i18n="c_lit">Revue de littérature</span></div>
+            </div>
+          </details>
+        </li>
+        <li>
+          <div class="when" data-i18n="d_jul24">Juillet 2024</div>
+          <details class="xp">
+            <summary>
+              <h3 data-i18n="x3_t">Stagiaire bénévole</h3>
+              <div class="where">Musée Les Amis de Saint-Mathieu</div>
+            </summary>
+            <div class="xp-body">
+              <p data-i18n="x3_p">Accueil et guidage des visiteurs, animation de visites commentées, gestion de groupes et transmission de connaissances culturelles et patrimoniales.</p>
+              <div class="chips"><span class="chip" data-i18n="c_comm">Communication</span><span class="chip" data-i18n="c_group">Animation de groupe</span></div>
+            </div>
+          </details>
+        </li>
+        <li>
+          <div class="when" data-i18n="d_feb21">Février 2021</div>
+          <details class="xp">
+            <summary>
+              <h3 data-i18n="x4_t">Stagiaire d’observation</h3>
+              <div class="where" data-i18n="x4_w">Laboratoire d’analyse médicale Bio29, Brest</div>
+            </summary>
+            <div class="xp-body">
+              <p data-i18n="x4_p">Observation des techniques d’analyse médicale, initiation au raisonnement méthodologique en laboratoire, sensibilisation à la gestion des déchets biologiques.</p>
+              <div class="chips"><span class="chip" data-i18n="c_lab">Analyse médicale</span><span class="chip" data-i18n="c_method">Méthodologie</span></div>
+            </div>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <section id="projets">
+      <h2 class="title">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v5l4.5 9a2 2 0 0 1-1.8 3H6.3a2 2 0 0 1-1.8-3L9 8V3z"/><path d="M8 3h8M7.5 14h9"/></svg>
+        <span data-i18n="m_proj">Projets</span>
+      </h2>
+      <div class="filters" id="filtersBox" role="group" aria-label="Filtrer les projets">
+        <button class="filter" type="button" data-f="all" aria-pressed="true" data-i18n="f_all">Tous</button>
+        <button class="filter" type="button" data-f="sante" aria-pressed="false" data-i18n="f_health">Santé</button>
+        <button class="filter" type="button" data-f="data" aria-pressed="false" data-i18n="f_data">Data et IA</button>
+        <button class="filter" type="button" data-f="signal" aria-pressed="false" data-i18n="f_signal">Signal</button>
+      </div>
+      <div class="projects">
+        <article class="project" data-cat="sante data" data-skills="Python">
+          <h3 data-i18n="p1_t">Conception de protéines thermostables</h3>
+          <div class="stack">Python, ESM-2, NOMELT, FoldX</div>
+          <div class="ctx" data-i18n="p1_c">M1, Bio-informatique et IA, 2026-2027</div>
+          <p data-i18n="p1_p">Analyse comparative et explicable de séquences d’adénylate kinase de <em>Thermococcus barophilus</em>, avec évaluation de la stabilité structurale et des mutations par apprentissage profond et modélisation biophysique.</p>
+        </article>
+        <article class="project" data-cat="data" data-skills="Python R JavaScript HTML">
+          <h3 data-i18n="p2_t">InfoBorne, analyse prédictive des bornes de recharge</h3>
+          <div class="stack">R, Python, KMeans, Random Forest, web</div>
+          <div class="ctx" data-i18n="p2_c">FISE3, Big Data, IA et Web, 2026</div>
+          <p data-i18n="p2_p">Nettoyage et structuration d’un jeu de données national de 184 504 enregistrements (IRVE) sous R, puis clustering et classification en Python et déploiement d’une application web interactive.</p>
+        </article>
+        <article class="project" data-cat="sante signal" data-skills="Signal">
+          <h3 data-i18n="p3_t">Modulation EEG et reconnaissance faciale</h3>
+          <div class="stack" data-i18n="p3_s">Traitement du signal, statistiques</div>
+          <div class="ctx" data-i18n="p3_c">FISE3, Neurosciences, 2026</div>
+          <p data-i18n="p3_p">Conception d’un protocole d’acquisition électroencéphalographique, extraction de caractéristiques fréquentielles et analyse statistique des réponses cérébrales.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="competences">
+      <h2 class="title">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
+        <span data-i18n="m_skills">Compétences</span>
+      </h2>
+      <p class="hint" data-i18n="hint">Clique sur une compétence pour voir les projets où je l’ai utilisée.</p>
+      <div class="skills">
+        <div>
+          <h3 data-i18n="s_prog">Programmation</h3>
+          <div class="tags">
+            <button type="button" aria-pressed="false" data-skill="Python">Python</button>
+            <span>C</span>
+            <span>SQL</span>
+            <button type="button" aria-pressed="false" data-skill="R">R</button>
+            <button type="button" aria-pressed="false" data-skill="JavaScript">JavaScript</button>
+            <span>PHP</span>
+            <button type="button" aria-pressed="false" data-skill="HTML">HTML / CSS</button>
+            <span>Java</span>
+          </div>
+        </div>
+        <div>
+          <h3 data-i18n="s_tools">Outils</h3>
+          <div class="tags"><span>VS Code</span><span>RStudio</span><span>Pack Office</span><span>Git / GitHub</span></div>
+        </div>
+        <div>
+          <h3 data-i18n="s_health">Santé et recherche clinique</h3>
+          <div class="tags">
+            <span data-i18n="t_patdb">Bases de données patients</span>
+            <span data-i18n="c_lit">Revue de littérature</span>
+            <span data-i18n="t_gcp">Bonnes Pratiques Cliniques</span>
+            <span data-i18n="t_onco">Oncologie, radiothérapie</span>
+            <button type="button" aria-pressed="false" data-skill="Signal" data-i18n="t_signal">Traitement du signal</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span data-i18n="foot">Adélie Méneur, élève-ingénieure ISEN Yncréa Brest</span>
+      <a href="#accueil" data-i18n="top">Retour en haut</a>
+    </footer>
+  </main>
+
+</div>
+
+<script>
+  // ---------- Traductions : [français, anglais, espagnol] ----------
+  const D = {
+    title: ["Adélie Méneur – Élève-ingénieure en technologies médicales et de santé", "Adélie Méneur – Engineering student in medical and health technologies", "Adélie Méneur – Estudiante de ingeniería en tecnologías médicas y de salud"],
+    desc: ["Élève-ingénieure ISEN Brest en technologies médicales et de santé, à la recherche d’un stage ingénieur de 4 à 5 mois à l’étranger en recherche clinique.", "Engineering student at ISEN Brest in medical and health technologies, looking for a 4 to 5-month engineering internship abroad in clinical research.", "Estudiante de ingeniería en ISEN Brest (tecnologías médicas y de salud), en busca de unas prácticas de ingeniería de 4 a 5 meses en el extranjero en investigación clínica."],
+    photo: ["Portrait d’Adélie Méneur", "Portrait of Adélie Méneur", "Retrato de Adélie Méneur"],
+    langgroup: ["Langue du site", "Site language", "Idioma del sitio"],
+    sections: ["Sections", "Sections", "Secciones"],
+    filtergroup: ["Filtrer les projets", "Filter projects", "Filtrar proyectos"],
+
+    contact: ["Contact", "Contact", "Contacto"],
+    copy: ["Copier l’adresse", "Copy address", "Copiar la dirección"],
+    copied: ["Adresse copiée", "Address copied", "Dirección copiada"],
+    copyfail: ["Copie impossible", "Copy failed", "No se pudo copiar"],
+    city: ["Brest, France", "Brest, France", "Brest, Francia"],
+    car: ["Véhiculée, permis B", "Own car, category B driving licence", "Con vehículo propio, carné B"],
+    linkedin: ["Profil LinkedIn", "LinkedIn profile", "Perfil de LinkedIn"],
+    languages: ["Langues", "Languages", "Idiomas"],
+    l_fr: ["Français, langue maternelle", "French, native", "Francés, lengua materna"],
+    l_en: ["Anglais B2", "English B2", "Inglés B2"],
+    l_es: ["Espagnol B1", "Spanish B1", "Español B1"],
+    qualities: ["Qualités", "Strengths", "Cualidades"],
+    q1: ["Travail en équipe", "Teamwork", "Trabajo en equipo"],
+    q2: ["Polyvalence", "Versatility", "Polivalencia"],
+    q3: ["Sens de l’organisation", "Organisational skills", "Sentido de la organización"],
+
+    m_home: ["Accueil", "Home", "Inicio"],
+    m_edu: ["Formations", "Education", "Formación"],
+    m_xp: ["Expériences", "Experience", "Experiencia"],
+    m_proj: ["Projets", "Projects", "Proyectos"],
+    m_skills: ["Compétences", "Skills", "Competencias"],
+
+    status: ["Disponible à partir du 26 avril 2027", "Available from 26 April 2027", "Disponible a partir del 26 de abril de 2027"],
+    h1: ["Des données de santé fiables au service de la recherche clinique", "Reliable health data in support of clinical research", "Datos de salud fiables al servicio de la investigación clínica"],
+    intro: [
+      "Étudiante en 4<sup>e</sup> année d’ingénierie en technologies médicales et de santé à l’ISEN Brest, je recherche un <strong>stage ingénieur d’application technique de 4 à 5 mois à l’étranger</strong>, en recherche clinique en oncologie, dans la perspective d’un doctorat.",
+      "I am a 4th-year engineering student in medical and health technologies at ISEN Brest, looking for a <strong>4 to 5-month technical application engineer internship abroad</strong> in clinical research in oncology, with a view to pursuing a PhD.",
+      "Soy estudiante de 4.º curso de ingeniería en tecnologías médicas y de salud en ISEN Brest y busco unas <strong>prácticas de ingeniería de aplicación técnica de 4 a 5 meses en el extranjero</strong>, en investigación clínica en oncología, con vistas a realizar un doctorado."
+    ],
+    contact_btn: ["Me contacter", "Contact me", "Contáctame"],
+
+    d_aug26: ["Août 2026", "August 2026", "Agosto de 2026"],
+    d_sep25: ["Septembre 2025 – aujourd’hui", "September 2025 – present", "Septiembre de 2025 – actualidad"],
+    d_sep23: ["Septembre 2023 – juin 2025", "September 2023 – June 2025", "Septiembre de 2023 – junio de 2025"],
+    d_jul25: ["Juillet – août 2025", "July – August 2025", "Julio – agosto de 2025"],
+    d_jul24: ["Juillet 2024", "July 2024", "Julio de 2024"],
+    d_feb21: ["Février 2021", "February 2021", "Febrero de 2021"],
+
+    e_gcp: ["Formation certifiante aux Bonnes Pratiques Cliniques ICH E6(R3). Score obtenu : 100 %.", "Certified training in ICH E6(R3) Good Clinical Practice. Score: 100%.", "Formación certificada en Buenas Prácticas Clínicas ICH E6(R3). Puntuación obtenida: 100 %."],
+    e_eng: ["Cycle ingénieur, spécialité Technologies médicales et de santé.", "Engineering programme, specialisation in Medical and Health Technologies.", "Ciclo de ingeniería, especialidad en Tecnologías médicas y de salud."],
+    e_prep: ["Cycle préparatoire intégré, spécialité Biologie, Santé et Technologies.", "Integrated preparatory programme, specialisation in Biology, Health and Technology.", "Ciclo preparatorio integrado, especialidad en Biología, Salud y Tecnologías."],
+    e_bac: ["Baccalauréat spécialités Mathématiques et Physique, mention Bien, section européenne anglais.", "French Baccalauréat (Mathematics and Physics specialisms), graduated with honours (mention Bien), European English section.", "Bachillerato francés (Baccalauréat) con especialidades de Matemáticas y Física, mención Bien, sección europea de inglés."],
+
+    toggle_open: ["Tout déplier", "Expand all", "Desplegar todo"],
+    toggle_close: ["Tout replier", "Collapse all", "Plegar todo"],
+
+    x1_t: ["Stagiaire en service de radiothérapie", "Intern, radiotherapy department", "Prácticas en el servicio de radioterapia"],
+    x1_w: ["CHU de Brest", "Brest University Hospital (CHU)", "Hospital Universitario de Brest (CHU)"],
+    x1_p: ["Conception et réalisation de la base de données du projet We Care, destinée au suivi et à la gestion des données du parcours de prévention.", "Design and implementation of the database for the We Care project, used to track and manage data from the prevention pathway.", "Diseño y realización de la base de datos del proyecto We Care, destinada al seguimiento y la gestión de los datos del itinerario de prevención."],
+    x1_s: ["Encadrement : Dr Vincent Bourbonne.", "Supervisor: Dr Vincent Bourbonne.", "Tutor: Dr. Vincent Bourbonne."],
+    x2_t: ["Stagiaire en recherche clinique", "Clinical research intern", "Prácticas en investigación clínica"],
+    x2_w: ["GETBO (UMR INSERM U1304), CHU de Brest", "GETBO (UMR INSERM U1304), Brest University Hospital", "GETBO (UMR INSERM U1304), Hospital Universitario de Brest"],
+    x2_p: ["Participation à des études cliniques sur la thrombose veineuse : suivi de cohortes de patients, saisie et gestion de données sous Excel (base RUSE, 150 patients), analyse et synthèse de plus de 150 articles scientifiques pour appuyer les protocoles de recherche.", "Took part in clinical studies on venous thrombosis: follow-up of patient cohorts, data entry and management in Excel (RUSE database, 150 patients), analysis and summary of more than 150 scientific articles to support research protocols.", "Participación en estudios clínicos sobre trombosis venosa: seguimiento de cohortes de pacientes, introducción y gestión de datos en Excel (base RUSE, 150 pacientes), análisis y síntesis de más de 150 artículos científicos para respaldar los protocolos de investigación."],
+    x2_s: ["Encadrement : Pr Francis Couturaud.", "Supervisor: Prof. Francis Couturaud.", "Tutor: Prof. Francis Couturaud."],
+    x3_t: ["Stagiaire bénévole", "Volunteer intern", "Prácticas de voluntariado"],
+    x3_p: ["Accueil et guidage des visiteurs, animation de visites commentées, gestion de groupes et transmission de connaissances culturelles et patrimoniales.", "Welcoming and guiding visitors, leading guided tours, managing groups and sharing cultural and heritage knowledge.", "Recepción y guía de visitantes, visitas guiadas comentadas, gestión de grupos y transmisión de conocimientos culturales y patrimoniales."],
+    x4_t: ["Stagiaire d’observation", "Observation intern", "Prácticas de observación"],
+    x4_w: ["Laboratoire d’analyse médicale Bio29, Brest", "Bio29 medical analysis laboratory, Brest", "Laboratorio de análisis médicos Bio29, Brest"],
+    x4_p: ["Observation des techniques d’analyse médicale, initiation au raisonnement méthodologique en laboratoire, sensibilisation à la gestion des déchets biologiques.", "Observation of medical analysis techniques, introduction to methodological reasoning in the laboratory, awareness of biological waste management.", "Observación de técnicas de análisis médico, iniciación al razonamiento metodológico en el laboratorio, concienciación sobre la gestión de residuos biológicos."],
+
+    c_onco: ["Oncologie", "Oncology", "Oncología"],
+    c_radio: ["Radiothérapie", "Radiotherapy", "Radioterapia"],
+    c_db: ["Bases de données", "Databases", "Bases de datos"],
+    c_thromb: ["Thrombose veineuse", "Venous thrombosis", "Trombosis venosa"],
+    c_cohort: ["Cohortes", "Cohorts", "Cohortes"],
+    c_lit: ["Revue de littérature", "Literature review", "Revisión bibliográfica"],
+    c_comm: ["Communication", "Communication", "Comunicación"],
+    c_group: ["Animation de groupe", "Group facilitation", "Dinamización de grupos"],
+    c_lab: ["Analyse médicale", "Medical analysis", "Análisis médico"],
+    c_method: ["Méthodologie", "Methodology", "Metodología"],
+
+    f_all: ["Tous", "All", "Todos"],
+    f_health: ["Santé", "Health", "Salud"],
+    f_data: ["Data et IA", "Data and AI", "Datos e IA"],
+    f_signal: ["Signal", "Signal", "Señal"],
+
+    p1_t: ["Conception de protéines thermostables", "Design of thermostable proteins", "Diseño de proteínas termoestables"],
+    p1_c: ["M1, Bio-informatique et IA, 2026-2027", "M1, Bioinformatics and AI, 2026-2027", "M1, Bioinformática e IA, 2026-2027"],
+    p1_p: ["Analyse comparative et explicable de séquences d’adénylate kinase de <em>Thermococcus barophilus</em>, avec évaluation de la stabilité structurale et des mutations par apprentissage profond et modélisation biophysique.", "Comparative, explainable analysis of adenylate kinase sequences from <em>Thermococcus barophilus</em>, assessing structural stability and mutations through deep learning and biophysical modelling.", "Análisis comparativo y explicable de secuencias de adenilato quinasa de <em>Thermococcus barophilus</em>, con evaluación de la estabilidad estructural y de las mutaciones mediante aprendizaje profundo y modelización biofísica."],
+    p2_t: ["InfoBorne, analyse prédictive des bornes de recharge", "InfoBorne, predictive analysis of charging stations", "InfoBorne, análisis predictivo de puntos de recarga"],
+    p2_c: ["FISE3, Big Data, IA et Web, 2026", "FISE3, Big Data, AI and Web, 2026", "FISE3, Big Data, IA y Web, 2026"],
+    p2_p: ["Nettoyage et structuration d’un jeu de données national de 184 504 enregistrements (IRVE) sous R, puis clustering et classification en Python et déploiement d’une application web interactive.", "Cleaning and structuring a national dataset of 184,504 records (IRVE) in R, then clustering and classification in Python and deployment of an interactive web application.", "Limpieza y estructuración de un conjunto de datos nacional de 184 504 registros (IRVE) en R, seguido de clustering y clasificación en Python y despliegue de una aplicación web interactiva."],
+    p3_t: ["Modulation EEG et reconnaissance faciale", "EEG modulation and face recognition", "Modulación del EEG y reconocimiento facial"],
+    p3_s: ["Traitement du signal, statistiques", "Signal processing, statistics", "Procesamiento de señales, estadística"],
+    p3_c: ["FISE3, Neurosciences, 2026", "FISE3, Neuroscience, 2026", "FISE3, Neurociencias, 2026"],
+    p3_p: ["Conception d’un protocole d’acquisition électroencéphalographique, extraction de caractéristiques fréquentielles et analyse statistique des réponses cérébrales.", "Design of an electroencephalography acquisition protocol, extraction of frequency features and statistical analysis of brain responses.", "Diseño de un protocolo de adquisición electroencefalográfica, extracción de características frecuenciales y análisis estadístico de las respuestas cerebrales."],
+
+    hint: ["Clique sur une compétence pour voir les projets où je l’ai utilisée.", "Click a skill to see the projects where I used it.", "Haz clic en una competencia para ver los proyectos en los que la he usado."],
+    s_prog: ["Programmation", "Programming", "Programación"],
+    s_tools: ["Outils", "Tools", "Herramientas"],
+    s_health: ["Santé et recherche clinique", "Health and clinical research", "Salud e investigación clínica"],
+    t_patdb: ["Bases de données patients", "Patient databases", "Bases de datos de pacientes"],
+    t_gcp: ["Bonnes Pratiques Cliniques", "Good Clinical Practice", "Buenas Prácticas Clínicas"],
+    t_onco: ["Oncologie, radiothérapie", "Oncology, radiotherapy", "Oncología, radioterapia"],
+    t_signal: ["Traitement du signal", "Signal processing", "Procesamiento de señales"],
+
+    foot: ["Adélie Méneur, élève-ingénieure ISEN Yncréa Brest", "Adélie Méneur, engineering student at ISEN Yncréa Brest", "Adélie Méneur, estudiante de ingeniería en ISEN Yncréa Brest"],
+    top: ["Retour en haut", "Back to top", "Volver arriba"]
+  };
+  const LANGS = ["fr", "en", "es"];
+  let lang = "fr";
+  const t = key => D[key][LANGS.indexOf(lang)];
+
+  const xps = [...document.querySelectorAll('details.xp')];
+  const toggleAll = document.getElementById('toggleAll');
+  const copyBtn = document.getElementById('copyMail');
+  const langBtns = [...document.querySelectorAll('#lang button')];
+
+  function updateToggle() {
+    toggleAll.textContent = xps.every(d => d.open) ? t('toggle_close') : t('toggle_open');
+  }
+
+  function setLang(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.dataset.i18n;
+      if (D[k]) el.innerHTML = t(k);
+    });
+    document.title = t('title');
+    document.querySelector('meta[name="description"]').setAttribute('content', t('desc'));
+    document.getElementById('photo')?.setAttribute('alt', t('photo'));
+    document.getElementById('lang').setAttribute('aria-label', t('langgroup'));
+    document.getElementById('menu').setAttribute('aria-label', t('sections'));
+    document.getElementById('filtersBox').setAttribute('aria-label', t('filtergroup'));
+    langBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+    updateToggle();
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  }
+  langBtns.forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+  // Langue au chargement : choix précédent, sinon langue du navigateur (fr, en ou es)
+  let start = "fr";
+  try {
+    const saved = localStorage.getItem('lang');
+    const nav = (navigator.language || 'fr').slice(0, 2);
+    start = LANGS.includes(saved) ? saved : (LANGS.includes(nav) ? nav : 'fr');
+  } catch (e) {}
+
+  // Barre de progression
+  const bar = document.getElementById('progress');
+  addEventListener('scroll', () => {
+    const h = document.documentElement;
+    bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  }, { passive: true });
+
+  // Section active dans le menu
+  const links = [...document.querySelectorAll('#menu a')];
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { rootMargin: '-35% 0px -55% 0px' });
+  document.querySelectorAll('main section').forEach(s => spy.observe(s));
+
+  // Copier l’adresse e-mail
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('meneuradelie@gmail.com');
+      copyBtn.textContent = t('copied');
+    } catch (e) {
+      copyBtn.textContent = t('copyfail');
+    }
+    setTimeout(() => copyBtn.textContent = t('copy'), 2000);
+  });
+
+  // Tout déplier / replier
+  toggleAll.addEventListener('click', () => {
+    const open = xps.some(d => !d.open);
+    xps.forEach(d => d.open = open);
+    updateToggle();
+  });
+  xps.forEach(d => d.addEventListener('toggle', updateToggle));
+  xps[0].open = true;
+
+  // Filtres de projets
+  const projects = [...document.querySelectorAll('.project')];
+  const filters = [...document.querySelectorAll('.filter')];
+  filters.forEach(btn => btn.addEventListener('click', () => {
+    filters.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    const f = btn.dataset.f;
+    projects.forEach(p => p.hidden = !(f === 'all' || p.dataset.cat.split(' ').includes(f)));
+  }));
+
+  // Compétences : surligne les projets concernés
+  const skillBtns = [...document.querySelectorAll('[data-skill]')];
+  skillBtns.forEach(btn => btn.addEventListener('click', () => {
+    const wasOn = btn.getAttribute('aria-pressed') === 'true';
+    skillBtns.forEach(b => b.setAttribute('aria-pressed', 'false'));
+    projects.forEach(p => p.classList.remove('match', 'dim'));
+    if (wasOn) return;
+    btn.setAttribute('aria-pressed', 'true');
+    filters[0].click();
+    projects.forEach(p => {
+      const has = p.dataset.skills.split(' ').includes(btn.dataset.skill);
+      p.classList.add(has ? 'match' : 'dim');
+    });
+    document.getElementById('projets').scrollIntoView({ behavior: 'smooth' });
+  }));
+
+  setLang(start);
+</script>
+</body>
+</html>
